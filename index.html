@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How My Brain Works — A Check-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1B2A41;--page:#131c2e;--teal:#2A9D8F;--teal-soft:#3fb8a8;--maroon:#7B1C2E;--ink:#eef2f7;--muted:#9fb0c4;--line:rgba(255,255,255,.10);--card:#1f2f49}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:24px 18px 60px}
+  .wrap{max-width:680px;margin:0 auto}
+  .topbar{display:flex;justify-content:flex-end;margin-bottom:14px}
+  .langtoggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
+  .langbtn{appearance:none;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;font-weight:600;letter-spacing:.06em;padding:7px 16px;cursor:pointer}
+  .langbtn.active{background:var(--teal);color:#06231f}
+  .langbtn:focus-visible{outline:2px solid var(--teal-soft);outline-offset:2px}
+  h1{font-family:'Playfair Display',serif;font-weight:600;font-size:2rem;line-height:1.15;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:1.02rem;margin:0 0 26px}
+  .ground{background:linear-gradient(180deg,rgba(42,157,143,.14),rgba(42,157,143,.04));border:1px solid rgba(42,157,143,.35);border-radius:16px;padding:20px 22px;margin-bottom:30px}
+  .ground strong{font-family:'Playfair Display',serif;font-weight:600;color:var(--teal-soft);display:block;margin-bottom:6px;font-size:1.12rem}
+  .ground p{margin:0;color:#d6e2ee}
+  .section-eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-soft);font-weight:600;margin:34px 0 12px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin-bottom:14px}
+  .q-text{font-size:1.06rem;margin-bottom:14px;color:#f3f7fb}
+  .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .opt{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:11px;padding:12px 6px;font-family:inherit;font-size:.92rem;cursor:pointer;transition:transform .08s ease,background .15s ease,border-color .15s ease;text-align:center}
+  .opt:hover{border-color:rgba(42,157,143,.55)}
+  .opt:focus-visible{outline:2px solid var(--teal-soft);outline-offset:2px}
+  .opt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#06231f;font-weight:600;transform:translateY(-1px)}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:30px}
+  .contact label{display:block;font-size:.9rem;color:var(--muted);margin:0 0 6px}
+  .contact input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:1rem;padding:11px 13px;margin-bottom:16px}
+  .contact input:focus-visible{outline:2px solid var(--teal-soft);outline-offset:1px;border-color:var(--teal)}
+  .row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+  .cta{width:100%;border:none;border-radius:12px;background:var(--teal);color:#06231f;font-family:'DM Sans';font-weight:600;font-size:1.05rem;padding:15px;cursor:pointer;margin-top:6px;transition:background .15s ease}
+  .cta:hover{background:var(--teal-soft)}
+  .note{color:var(--muted);font-size:.84rem;margin-top:12px;text-align:center}
+  .err{color:#ffb4a8;font-size:.9rem;margin-top:10px;min-height:1.2em}
+  #done{display:none;text-align:center;padding:30px 10px}
+  #done h2{font-family:'Playfair Display',serif;font-weight:600;font-size:1.7rem;margin:0 0 14px;color:var(--teal-soft)}
+  #done p{color:#d6e2ee;max-width:520px;margin:0 auto 16px}
+  #done .book{display:inline-block;text-decoration:none;background:var(--maroon);color:#fff;font-weight:600;border-radius:12px;padding:14px 26px;margin-top:8px}
+  #hidden-frame{display:none}
+  @media (max-width:480px){.opts{grid-template-columns:1fr;gap:7px}.row{grid-template-columns:1fr}h1{font-size:1.7rem}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="form-view">
+    <div class="topbar">
+      <div class="langtoggle" role="group" aria-label="Language">
+        <button id="btn-en" class="langbtn active" type="button">EN</button>
+        <button id="btn-tl" class="langbtn" type="button">TL</button>
+      </div>
+    </div>
+
+    <h1 id="t-title">How My Brain Works</h1>
+    <p class="sub" id="t-sub">A gentle check-in. Not a test — there's no score to pass or fail.</p>
+
+    <div class="ground">
+      <strong id="t-groundH">First, let's pause.</strong>
+      <p id="t-groundP">Take one slow breath in… and let it out. Ready? There are no right or wrong answers here. Just pick what feels true for you.</p>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="contact">
+      <div class="section-eyebrow" id="t-eyebrowDone" style="margin-top:0">Almost done</div>
+      <div class="row">
+        <div><label id="t-lblName" for="cname">My first name</label><input id="cname" type="text" autocomplete="off"></div>
+        <div><label id="t-lblAge" for="cage">My age</label><input id="cage" type="text" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <label id="t-lblEmail" for="gemail">A grown-up's email (so they can see this)</label>
+      <input id="gemail" type="email" autocomplete="off">
+      <button class="cta" id="submitBtn">I'm done</button>
+      <div class="err" id="err"></div>
+      <div class="note" id="t-note">Your answers go to a coach who helps kids understand how their brains work best.</div>
+    </div>
+  </div>
+
+  <div id="done">
+    <h2 id="t-doneH">All done — thank you for sharing.</h2>
+    <p id="t-doneP1">Nothing here means anything is wrong with you. Everyone's brain works a little differently, and that's a good thing. Your answers help us understand the ways your brain works best.</p>
+    <p id="t-doneP2">A grown-up can pick a time to talk things through:</p>
+    <a class="book" id="t-book" href="https://tidycal.com/rinkasycip" target="_blank" rel="noopener">Book a time to talk</a>
+  </div>
+</div>
+
+<iframe name="hidden-frame" id="hidden-frame"></iframe>
+<form id="post-form" action="" method="POST" target="hidden-frame" style="display:none"></form>
+
+<script>
+  /* ─────────────────────────────────────────────────────────────
+     SWAP THIS for the kids-specific Formspree form ID.          */
+  const FORMSPREE_ID = "xwvwoell";
+  /* ───────────────────────────────────────────────────────────── */
+
+  let LANG = "en";
+
+  const T = {
+    en:{
+      title:"How My Brain Works",
+      sub:"A gentle check-in. Not a test — there's no score to pass or fail.",
+      groundH:"First, let's pause.",
+      groundP:"Take one slow breath in… and let it out. Ready? There are no right or wrong answers here. Just pick what feels true for you.",
+      eyebrowDone:"Almost done",
+      lblName:"My first name", lblAge:"My age",
+      lblEmail:"A grown-up's email (so they can see this)",
+      submit:"I'm done",
+      note:"Your answers go to a coach who helps kids understand how their brains work best.",
+      doneH:"All done — thank you for sharing.",
+      doneP1:"Nothing here means anything is wrong with you. Everyone's brain works a little differently, and that's a good thing. Your answers help us understand the ways your brain works best.",
+      doneP2:"A grown-up can pick a time to talk things through:",
+      book:"Book a time to talk",
+      errAll:(n)=>`Please answer all 15 — ${n} left to go.`,
+      errEmail:"Please add a grown-up's email."
+    },
+    tl:{
+      title:"Paano Gumagana ang Utak Ko",
+      sub:"Isang maikli at magaan na check-in. Hindi ito test — walang tama o mali, walang bagsak o pasa.",
+      groundH:"Una, huminga muna tayo.",
+      groundP:"Huminga ka nang malalim… tapos buga nang dahan-dahan. Handa ka na? Walang tama o maling sagot dito. Piliin mo lang kung ano ang totoo para sa 'yo.",
+      eyebrowDone:"Kaunti na lang",
+      lblName:"Pangalan ko (first name)", lblAge:"Edad ko",
+      lblEmail:"Email ng magulang o matanda (para makita nila ito)",
+      submit:"Tapos na ako",
+      note:"Ang mga sagot mo ay mapupunta sa isang coach na tumutulong sa mga bata na maunawaan kung paano pinakamahusay gumana ang utak nila.",
+      doneH:"Tapos na — salamat sa pagbabahagi.",
+      doneP1:"Walang ibig sabihin dito na may mali sa 'yo. Bawat isa sa atin ay may utak na medyo iba ang paggana, at magandang bagay 'yon. Ang mga sagot mo ay tumutulong sa aming maunawaan kung paano pinakamahusay gumana ang utak mo.",
+      doneP2:"Puwedeng pumili ang isang matanda ng oras para pag-usapan ito:",
+      book:"Mag-book ng oras para mag-usap",
+      errAll:(n)=>`Pakisagot lahat ng 15 — ${n} pa ang natitira.`,
+      errEmail:"Pakilagay ang email ng isang matanda."
+    }
+  };
+
+  // domain: AUT | ADHD | AUDHD
+  const QUESTIONS = [
+    {sec:{en:"Being around other people",tl:"Kapag may kasama ako"}, id:1, domain:"AUT",
+      en:"When I'm with other kids, I watch what they do so I know what I should do.",
+      tl:"Kapag may kasama akong ibang bata, minamasdan ko muna kung ano ang ginagawa nila para malaman ko kung ano ang gagawin ko."},
+    {sec:{en:"Being around other people",tl:"Kapag may kasama ako"}, id:2, domain:"AUT",
+      en:"After being with people, I feel really tired or worn out.",
+      tl:"Pagkatapos makihalubilo sa mga tao, sobrang pagod o ubos ang pakiramdam ko."},
+    {sec:{en:"Being around other people",tl:"Kapag may kasama ako"}, id:3, domain:"AUT",
+      en:"It's hard to tell how someone feels just by looking at their face.",
+      tl:"Mahirap para sa akin malaman kung ano ang nararamdaman ng isang tao base lang sa mukha nila."},
+    {sec:{en:"Being around other people",tl:"Kapag may kasama ako"}, id:4, domain:"AUT",
+      en:"Sometimes people say one thing but mean something different, and that's confusing.",
+      tl:"May mga pagkakataon na iba ang sinasabi ng tao pero iba ang ibig nilang sabihin, at nakakalito 'yon para sa akin."},
+    {sec:{en:"Being around other people",tl:"Kapag may kasama ako"}, id:5, domain:"AUT",
+      en:"I like being on my own more than being in a big group.",
+      tl:"Mas gusto kong mag-isa kaysa sumali sa malaking grupo."},
+    {sec:{en:"What I notice",tl:"Mga napapansin ko"}, id:6, domain:"AUT",
+      en:"I notice tiny sounds, smells, or how things feel that other people don't seem to notice.",
+      tl:"Napapansin ko ang maliliit na tunog, amoy, o pakiramdam ng bagay na parang hindi napapansin ng iba."},
+    {sec:{en:"What I notice",tl:"Mga napapansin ko"}, id:7, domain:"AUT",
+      en:"Some sounds, lights, smells, or clothes bother me way more than they bother other kids.",
+      tl:"May mga tunog, ilaw, amoy, o damit na sobrang nakakaabala sa akin kaysa sa ibang bata."},
+    {sec:{en:"What I notice",tl:"Mga napapansin ko"}, id:8, domain:"AUT",
+      en:"Some foods feel wrong to me because of how they taste, feel, or look.",
+      tl:"May mga pagkain na parang mali ang pakiramdam ko dahil sa lasa, pakiramdam, o hitsura nito."},
+    {sec:{en:"My brain and the things I love",tl:"Ang utak ko at mga paborito ko"}, id:9, domain:"AUT",
+      en:"I have something I love so much I could think or talk about it for a really long time.",
+      tl:"May isang bagay akong sobrang gusto na kaya kong pag-isipan o pag-usapan nang matagal na matagal."},
+    {sec:{en:"My brain and the things I love",tl:"Ang utak ko at mga paborito ko"}, id:10, domain:"ADHD",
+      en:"It's hard to start things, even when I want to do them.",
+      tl:"Mahirap para sa akin magsimula ng gawain, kahit gusto ko namang gawin."},
+    {sec:{en:"My brain and the things I love",tl:"Ang utak ko at mga paborito ko"}, id:11, domain:"ADHD",
+      en:"My thoughts jump around, or my mind wanders when I'm supposed to be listening.",
+      tl:"Lumulukso ang isip ko, o napapalayo ang isip ko kahit dapat nakikinig ako."},
+    {sec:{en:"My brain and the things I love",tl:"Ang utak ko at mga paborito ko"}, id:12, domain:"AUDHD",
+      en:"When I'm really into something, I forget everything else around me.",
+      tl:"Kapag sobrang gusto ko ng ginagawa ko, nakakalimutan ko na ang lahat ng nasa paligid ko."},
+    {sec:{en:"Feelings and changes",tl:"Mga nararamdaman at pagbabago"}, id:13, domain:"AUT",
+      en:"When plans change all of a sudden, it's really hard for me.",
+      tl:"Kapag biglang nagbago ang plano, sobrang hirap 'yon para sa akin."},
+    {sec:{en:"Feelings and changes",tl:"Mga nararamdaman at pagbabago"}, id:14, domain:"ADHD",
+      en:"My feelings can get really big, really fast.",
+      tl:"Kaya ng nararamdaman ko lumaki nang sobra, nang sobrang bilis."},
+    {sec:{en:"Feelings and changes",tl:"Mga nararamdaman at pagbabago"}, id:15, domain:"AUT",
+      en:"When too much is happening at once, I want to get away or hide.",
+      tl:"Kapag sobrang dami ng nangyayari nang sabay-sabay, gusto kong umalis o magtago."}
+  ];
+  const OPTIONS = [
+    {en:"This is so me", tl:"Sobrang ako 'to", val:3},
+    {en:"Sometimes me", tl:"Minsan ako 'to", val:2},
+    {en:"Not really me", tl:"Hindi masyadong ako", val:0}
+  ];
+
+  const answers = {};
+  const qWrap = document.getElementById('questions');
+
+  function renderQuestions(){
+    qWrap.innerHTML="";
+    let lastSec="";
+    QUESTIONS.forEach(q=>{
+      const secLabel=q.sec[LANG];
+      if(secLabel!==lastSec){
+        const eb=document.createElement('div'); eb.className='section-eyebrow'; eb.textContent=secLabel;
+        qWrap.appendChild(eb); lastSec=secLabel;
+      }
+      const card=document.createElement('div'); card.className='q';
+      const t=document.createElement('div'); t.className='q-text'; t.textContent=q[LANG];
+      const opts=document.createElement('div'); opts.className='opts';
+      OPTIONS.forEach(o=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='opt'; b.textContent=o[LANG];
+        b.setAttribute('aria-pressed', answers[q.id]===o.val ? 'true':'false');
+        b.addEventListener('click',()=>{
+          answers[q.id]=o.val;
+          opts.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+          b.setAttribute('aria-pressed','true');
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(t); card.appendChild(opts); qWrap.appendChild(card);
+    });
+  }
+
+  function applyStatic(){
+    const s=T[LANG];
+    document.documentElement.lang = LANG==="tl" ? "tl":"en";
+    const set=(id,val)=>{document.getElementById(id).textContent=val;};
+    set('t-title',s.title); set('t-sub',s.sub); set('t-groundH',s.groundH); set('t-groundP',s.groundP);
+    set('t-eyebrowDone',s.eyebrowDone); set('t-lblName',s.lblName); set('t-lblAge',s.lblAge);
+    set('t-lblEmail',s.lblEmail); set('submitBtn',s.submit); set('t-note',s.note);
+    set('t-doneH',s.doneH); set('t-doneP1',s.doneP1); set('t-doneP2',s.doneP2); set('t-book',s.book);
+    document.getElementById('btn-en').classList.toggle('active',LANG==="en");
+    document.getElementById('btn-tl').classList.toggle('active',LANG==="tl");
+  }
+
+  function setLang(l){ LANG=l; applyStatic(); renderQuestions(); }
+  document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+  document.getElementById('btn-tl').addEventListener('click',()=>setLang('tl'));
+
+  function band(score,max){const p=score/max;if(p>=0.75)return"Strong";if(p>=0.55)return"Moderate";if(p>=0.35)return"Some";return"Minimal";}
+  function sumDomain(d){let s=0,m=0;QUESTIONS.filter(q=>q.domain===d).forEach(q=>{s+=(answers[q.id]||0);m+=3;});return{s,m};}
+
+  document.getElementById('submitBtn').addEventListener('click',()=>{
+    const err=document.getElementById('err');
+    const answered=Object.keys(answers).length;
+    if(answered<QUESTIONS.length){ err.textContent=T[LANG].errAll(QUESTIONS.length-answered); return; }
+    const name=document.getElementById('cname').value.trim();
+    const age=document.getElementById('cage').value.trim();
+    const email=document.getElementById('gemail').value.trim();
+    if(!email || !email.includes('@')){ err.textContent=T[LANG].errEmail; return; }
+    err.textContent="";
+
+    const aut=sumDomain('AUT'), adhd=sumDomain('ADHD'), audhd=sumDomain('AUDHD');
+    const autBand=band(aut.s,aut.m), adhdBand=band(adhd.s,adhd.m);
+    const elevated=x=>(x==="Strong"||x==="Moderate");
+    const audhdFlag=((elevated(autBand)&&elevated(adhdBand))||(answers[12]>=2))?"Present":"Not indicated";
+
+    const fields={
+      "01_Autism_signal":`${autBand} (${aut.s}/${aut.m})`,
+      "02_ADHD_signal":`${adhdBand} (${adhd.s}/${adhd.m})`,
+      "03_AuDHD_flag":audhdFlag,
+      "04_Child_name":name||"(not given)",
+      "05_Child_age":age||"(not given)",
+      "email":email,"_replyto":email,
+      "_subject":`Kids ND check-in — ${name||'child'} (age ${age||'?'})`,
+      "language_used":LANG.toUpperCase(),
+      "tool":"Kids self check-in"
+    };
+    const form=document.getElementById('post-form');
+    form.action=`https://formspree.io/f/${FORMSPREE_ID}`;
+    form.innerHTML="";
+    Object.entries(fields).forEach(([k,v])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;form.appendChild(i);});
+    form.submit();
+
+    document.getElementById('form-view').style.display='none';
+    document.getElementById('done').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // init
+  applyStatic(); renderQuestions();
+</script>
+</body>
+</html>
